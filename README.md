@@ -37,7 +37,11 @@ Aplikasi membagi hak akses ke dalam 2 kategori:
 
 ## 3. Integrasi REST API Dari PWS 🌐
 Saat ini aplikasi akan menerima data yang didapat dari komunikasi via REST API yang telah dibuat pada website TechMate, tetapi belum mengimplementasikannya karena masih belum di ajarkan.
-> COMING SOON
+Daftar endpoint:
+> https://vebian-francois-techmate.pws.cs.ui.ac.id/api/v1/profile/
+
+
+> ... (Coming Soon)
 
 ---
 
