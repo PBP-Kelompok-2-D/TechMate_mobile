@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:techmate_mobile/routes/menu.dart';
+import 'package:techmate_mobile/services/auth_state.dart';
 import 'package:techmate_mobile/widgets/bottom_nav.dart';
 
 class ProfilePage extends StatelessWidget {
@@ -93,7 +96,7 @@ class ProfilePage extends StatelessWidget {
 
               const SizedBox(height: 14),
 
-             // Market ama contact
+              // Market ama contact
               Row(
                 children: [
                   Expanded(
@@ -139,22 +142,7 @@ class ProfilePage extends StatelessWidget {
               ),
 
               const SizedBox(height: 20),
-
-              // Edit
-              // TextButton.icon(
-              //   onPressed: () {
-              //     ScaffoldMessenger.of(context)
-              //       ..hideCurrentSnackBar()
-              //       ..showSnackBar(
-              //         const SnackBar(content: Text('Edit Profile (Placeholder)')),
-              //       );
-              //   },
-              //   style: TextButton.styleFrom(
-              //     foregroundColor: const Color.fromARGB(255, 255, 255, 255),
-              //   ),
-              //   icon: const Icon(Icons.edit_outlined),
-              //   label: const Text('Edit Profile'),
-              // ),
+              
               SizedBox(
                 width: MediaQuery.of(context).size.width,
                 child: ElevatedButton(
@@ -179,12 +167,18 @@ class ProfilePage extends StatelessWidget {
               SizedBox(
                 width: MediaQuery.of(context).size.width,
                 child: ElevatedButton(
-                  onPressed: () {
+                  onPressed: () async {
+                    await context.read<AuthState>().logout();
+                    if (!context.mounted) return;
                     ScaffoldMessenger.of(context)
                       ..hideCurrentSnackBar()
                       ..showSnackBar(
-                        const SnackBar(content: Text('Logout (Placeholder)')),
+                        const SnackBar(content: Text('Berhasil logout.')),
                       );
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(builder: (context) => MyHomePage()),
+                    );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF820000),
