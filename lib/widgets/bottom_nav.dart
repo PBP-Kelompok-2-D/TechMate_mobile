@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:techmate_mobile/routes/menu.dart';
 import 'package:techmate_mobile/routes/forum_page.dart';
+import 'package:techmate_mobile/routes/menu.dart';
 import 'package:techmate_mobile/routes/profile_page.dart';
+import 'package:techmate_mobile/widgets/auth_guard.dart';
 
 class BottomNav extends StatelessWidget {
   final int currentIndex;
@@ -35,7 +36,7 @@ class BottomNav extends StatelessWidget {
             },
           ),
 
-          // 2. Devices (Belum ada halaman -> tanpa navigasi)
+          // 2. Devices
           const IconButton(
             icon: Icon(Icons.grid_view_rounded, color: Colors.grey),
             onPressed: null,
@@ -73,8 +74,10 @@ class BottomNav extends StatelessWidget {
                   ? const Color.fromARGB(255, 255, 255, 255)
                   : Colors.grey,
             ),
-            onPressed: () {
+            onPressed: () async {
               if (currentIndex != 4) {
+                if (!await ensureLoggedIn(context)) return;
+                if (!context.mounted) return;
                 Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(builder: (context) => const ProfilePage()),
