@@ -30,8 +30,7 @@ class ApiClient {
     throw ApiException(response.statusCode, response.body);
   }
 
-
-  Future<String> obtainToken(String username, String password) async {
+  Future<({String token, String profileId})> obtainToken(String username, String password) async {
     final response = await _client.post(
       _uri('/api/v1/auth/token/'),
       headers: const {
@@ -42,12 +41,13 @@ class ApiClient {
     );
     _ensureSuccess(response);
     final decoded = jsonDecode(response.body) as Map<String, dynamic>;
-    return decoded['token'] as String;
+    return (
+      token: decoded['token'] as String,
+      profileId: decoded['profile_id'] as String,
+    );
   }
 
   Future<void> logout({required String token}) async {
-    // DONE: Send HTTP POST to /api/v1/auth/logout/ with Authorization: 'Token $token'
-    // and call _ensureSuccess(response).
     final response = await _client.post(
       _uri('/api/v1/auth/logout/'),
       headers: {'Accept': 'application/json', 'Authorization': 'Token $token'},
@@ -64,7 +64,7 @@ class ApiClient {
     final decoded = jsonDecode(response.body) as Map<String, dynamic>;
     return Profile.fromJson(decoded);
   }
-  
+
   Future<Report> createReport(
     Report report,
     String profileId, {
@@ -83,6 +83,4 @@ class ApiClient {
     final decoded = jsonDecode(response.body) as Map<String, dynamic>;
     return Report.fromJson(decoded);
   }
-  
-
 }
