@@ -6,6 +6,7 @@ import 'package:techmate_mobile/services/api_client.dart';
 import 'package:techmate_mobile/services/auth_state.dart';
 import 'package:techmate_mobile/services/forum_api.dart';
 import 'package:techmate_mobile/widgets/auth_guard.dart';
+import 'package:techmate_mobile/widgets/user_profile_link.dart';
 
 class ForumDetailPage extends StatefulWidget {
   final String slug;
@@ -200,14 +201,26 @@ class _ForumDetailPageState extends State<ForumDetailPage> {
         children: [
           Row(
             children: [
-              const Icon(Icons.account_circle, color: Colors.white70, size: 18),
-              const SizedBox(width: 6),
-              Text(
-                comment.author,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 13,
+              InkWell(
+                onTap: () => openUserProfileByUsername(context, comment.author),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.account_circle,
+                      color: Colors.white70,
+                      size: 18,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      comment.author,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const Spacer(),
@@ -234,7 +247,8 @@ class _ForumDetailPageState extends State<ForumDetailPage> {
                 label: const Text('Balas', style: TextStyle(fontSize: 12)),
                 style: TextButton.styleFrom(
                   foregroundColor: Colors.lightBlueAccent,
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
                   minimumSize: const Size(0, 28),
                 ),
               ),
@@ -267,8 +281,10 @@ class _ForumDetailPageState extends State<ForumDetailPage> {
               onPressed: _handleEdit,
             ),
             IconButton(
-              icon: const Icon(Icons.delete_outline_rounded,
-                  color: Colors.redAccent),
+              icon: const Icon(
+                Icons.delete_outline_rounded,
+                color: Colors.redAccent,
+              ),
               tooltip: 'Hapus Thread',
               onPressed: _handleDelete,
             ),
@@ -326,19 +342,37 @@ class _ForumDetailPageState extends State<ForumDetailPage> {
                                   const SizedBox(height: 8),
                                   Row(
                                     children: [
-                                      const Icon(Icons.person_outline,
-                                          size: 16, color: Colors.white54),
-                                      const SizedBox(width: 4),
-                                      Text(
-                                        _thread!.author,
-                                        style: const TextStyle(
-                                            color: Colors.white70, fontSize: 13),
+                                      InkWell(
+                                        onTap: () => openUserProfileByUsername(
+                                          context,
+                                          _thread!.author,
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            const Icon(
+                                              Icons.person_outline,
+                                              size: 16,
+                                              color: Colors.white54,
+                                            ),
+                                            const SizedBox(width: 4),
+                                            Text(
+                                              _thread!.author,
+                                              style: const TextStyle(
+                                                color: Colors.white70,
+                                                fontSize: 13,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
                                       ),
                                       const SizedBox(width: 12),
                                       Text(
                                         _formatDate(_thread!.publishedDateTime),
                                         style: const TextStyle(
-                                            color: Colors.white54, fontSize: 12),
+                                          color: Colors.white54,
+                                          fontSize: 12,
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -355,7 +389,9 @@ class _ForumDetailPageState extends State<ForumDetailPage> {
                                     ),
                                   ],
                                   const Divider(
-                                      color: Colors.white24, height: 24),
+                                    color: Colors.white24,
+                                    height: 24,
+                                  ),
                                   Text(
                                     _thread!.content,
                                     style: const TextStyle(
@@ -451,7 +487,9 @@ class _ForumDetailPageState extends State<ForumDetailPage> {
                             if (_replyingTo != null)
                               Container(
                                 padding: const EdgeInsets.symmetric(
-                                    horizontal: 10, vertical: 6),
+                                  horizontal: 10,
+                                  vertical: 6,
+                                ),
                                 margin: const EdgeInsets.only(bottom: 6),
                                 decoration: BoxDecoration(
                                   color: const Color(0xFF1F3B56),
@@ -471,8 +509,11 @@ class _ForumDetailPageState extends State<ForumDetailPage> {
                                     GestureDetector(
                                       onTap: () =>
                                           setState(() => _replyingTo = null),
-                                      child: const Icon(Icons.close,
-                                          size: 16, color: Colors.white70),
+                                      child: const Icon(
+                                        Icons.close,
+                                        size: 16,
+                                        color: Colors.white70,
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -488,7 +529,8 @@ class _ForumDetailPageState extends State<ForumDetailPage> {
                                           ? 'Tulis balasan...'
                                           : 'Tulis komentar...',
                                       hintStyle: const TextStyle(
-                                          color: Colors.white54),
+                                        color: Colors.white54,
+                                      ),
                                       filled: true,
                                       fillColor: const Color(0xFF001920),
                                       contentPadding:

@@ -9,6 +9,7 @@ import 'package:techmate_mobile/services/auth_state.dart';
 import 'package:techmate_mobile/services/forum_api.dart';
 import 'package:techmate_mobile/widgets/auth_guard.dart';
 import 'package:techmate_mobile/widgets/bottom_nav.dart';
+import 'package:techmate_mobile/widgets/user_profile_link.dart';
 
 class ForumPage extends StatefulWidget {
   const ForumPage({super.key});
@@ -188,7 +189,8 @@ class _ForumPageState extends State<ForumPage>
             icon: const Icon(Icons.arrow_forward_rounded, color: Colors.white70),
             onPressed: onSearch,
           ),
-          contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+          contentPadding:
+              const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: const BorderSide(color: Colors.white12),
@@ -275,23 +277,31 @@ class _ForumPageState extends State<ForumPage>
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          Row(
-                                            children: [
-                                              const Icon(
-                                                Icons.account_circle_rounded,
-                                                color: Colors.lightBlueAccent,
-                                                size: 18,
-                                              ),
-                                              const SizedBox(width: 6),
-                                              Text(
-                                                thread.author,
-                                                style: const TextStyle(
-                                                  color: Colors.white70,
-                                                  fontSize: 12,
-                                                  fontWeight: FontWeight.w600,
+                                          InkWell(
+                                            onTap: () =>
+                                                openUserProfileByUsername(
+                                              context,
+                                              thread.author,
+                                            ),
+                                            child: Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                const Icon(
+                                                  Icons.account_circle_rounded,
+                                                  color: Colors.lightBlueAccent,
+                                                  size: 18,
                                                 ),
-                                              ),
-                                            ],
+                                                const SizedBox(width: 6),
+                                                Text(
+                                                  thread.author,
+                                                  style: const TextStyle(
+                                                    color: Colors.white70,
+                                                    fontSize: 12,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
                                           ),
                                           const SizedBox(height: 8),
                                           Text(
@@ -494,11 +504,18 @@ class _ForumPageState extends State<ForumPage>
                                               ),
                                             ),
                                             const SizedBox(width: 8),
-                                            Text(
-                                              'oleh ${review.author}',
-                                              style: const TextStyle(
-                                                color: Colors.white60,
-                                                fontSize: 12,
+                                            InkWell(
+                                              onTap: () =>
+                                                  openUserProfileByUsername(
+                                                context,
+                                                review.author,
+                                              ),
+                                              child: Text(
+                                                'oleh ${review.author}',
+                                                style: const TextStyle(
+                                                  color: Colors.white60,
+                                                  fontSize: 12,
+                                                ),
                                               ),
                                             ),
                                           ],
