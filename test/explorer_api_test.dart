@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:techmate_mobile/config.dart';
 import 'package:techmate_mobile/services/api_client.dart';
 import 'package:techmate_mobile/services/explorer_api.dart';
 
@@ -37,6 +38,19 @@ void main() {
       final laptops = await ApiClient().getLaptops(client: mockClient);
 
       expect(laptops, hasLength(2));
+    });
+
+    test('requests the configured Django endpoint', () async {
+      Uri? requestedUri;
+      final mockClient = MockClient((request) async {
+        requestedUri = request.url;
+        return http.Response(_sampleJson, 200);
+      });
+
+      await ApiClient().getLaptops(client: mockClient);
+
+      expect(requestedUri.toString(), explorerLaptopsUrl);
+      expect(requestedUri!.path, '/api/v1/explorer/laptops/');
     });
 
     test('throws ApiException on non-2xx responses', () async {

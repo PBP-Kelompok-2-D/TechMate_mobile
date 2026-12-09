@@ -3,11 +3,10 @@ const String apiBaseUrl = String.fromEnvironment(
   defaultValue: 'http://10.0.2.2:8000',
 );
 
-/// Sumber data explorer (npoint.io), pengganti `NPOINT_API` di versi web.
+/// Sumber data explorer: API Django kita (pola Tutorial 7), di-fetch dari
+/// Flutter dengan header yang benar (pola Tutorial 10).
 /// Bisa dioverride saat build: `flutter run --dart-define=EXPLORER_LAPTOPS_URL=...`.
-/// Nanti saat backend DRF siap, tinggal ganti default-nya ke endpoint DRF,
-/// mis. `$apiBaseUrl/api/v1/explorer/laptops/` — service tidak perlu diubah.
 const String explorerLaptopsUrl = String.fromEnvironment(
   'EXPLORER_LAPTOPS_URL',
-  defaultValue: 'https://api.npoint.io/fc69ade369c7beaf7d28',
+  defaultValue: '$apiBaseUrl/api/v1/explorer/laptops/',
 );
