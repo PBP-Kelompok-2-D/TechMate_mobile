@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:techmate_mobile/routes/forum_page.dart';
 import 'package:techmate_mobile/routes/menu.dart';
 
 class ItemCard extends StatelessWidget {
@@ -21,6 +22,17 @@ class ItemCard extends StatelessWidget {
                 content: Text('Kamu menekan menu ${item.title}!'),
               ),
             );
+
+          if (item.title == 'Tech Forum') {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const ForumPage(),
+              ),
+            );
+          }
+          // Tambahkan navigator lainnya disini ya, pakai else if kayak 
+          // else if (item.title == 'Nama Page') {
         },
         child: Container(
           padding: const EdgeInsets.all(16),
