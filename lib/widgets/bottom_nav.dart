@@ -3,6 +3,7 @@ import 'package:techmate_mobile/routes/forum_page.dart';
 import 'package:techmate_mobile/routes/menu.dart';
 import 'package:techmate_mobile/routes/profile_page.dart';
 import 'package:techmate_mobile/widgets/auth_guard.dart';
+import 'package:techmate_mobile/routes/market_page.dart';
 
 class BottomNav extends StatelessWidget {
   final int currentIndex;
