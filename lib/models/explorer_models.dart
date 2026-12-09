@@ -1,7 +1,7 @@
 /// Model untuk satu item laptop pada data explorer.
 ///
-/// Field mengikuti persis respons JSON dari sumber data (npoint.io) yang juga
-/// dipakai model `Laptop` di TechMate web: `cpu`, `name`, `price`, `ram_gb`,
+/// Field mengikuti persis kontrak JSON dari API DRF explorer yang sama
+/// dengan model `Laptop` di TechMate web: `cpu`, `name`, `price`, `ram_gb`,
 /// `vram_gb`, `storage_gb`, dan `recommended_for`.
 class Laptop {
   Laptop({

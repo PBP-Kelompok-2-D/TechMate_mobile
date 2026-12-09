@@ -5,7 +5,7 @@ import 'package:techmate_mobile/services/api_client.dart';
 import 'package:techmate_mobile/services/explorer_api.dart';
 import 'package:techmate_mobile/widgets/bottom_nav.dart';
 
-/// Halaman explorer: daftar laptop dari sumber data explorer (npoint.io),
+/// Halaman explorer: daftar laptop dari API DRF explorer (TechMate),
 /// adaptasi mobile dari halaman /explorer di TechMate web.
 class ExplorerPage extends StatefulWidget {
   const ExplorerPage({super.key});
