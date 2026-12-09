@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:techmate_mobile/routes/explorer_page.dart';
 import 'package:techmate_mobile/widgets/bottom_nav.dart';
 import 'package:techmate_mobile/widgets/item_card.dart';
 
@@ -66,7 +67,20 @@ class MyHomePage extends StatelessWidget {
           crossAxisSpacing: 12,
           mainAxisSpacing: 12,
           children: items.map((ItemHomepage item) {
-            return ItemCard(item);
+            return ItemCard(
+              item,
+              // Devices -> halaman Explorer (daftar laptop).
+              onTap: item.title == 'Devices'
+                  ? () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ExplorerPage(),
+                        ),
+                      );
+                    }
+                  : null,
+            );
           }).toList(),
         ),
       ),

@@ -4,7 +4,10 @@ import 'package:techmate_mobile/routes/menu.dart';
 class ItemCard extends StatelessWidget {
   final ItemHomepage item;
 
-  const ItemCard(this.item, {super.key});
+  /// Navigasi opsional; kalau null, perilaku default (SnackBar) dipakai.
+  final VoidCallback? onTap;
+
+  const ItemCard(this.item, {super.key, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -13,15 +16,16 @@ class ItemCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
-        onTap: () {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(
-                content: Text('Kamu menekan menu ${item.title}!'),
-              ),
-            );
-        },
+        onTap: onTap ??
+            () {
+              ScaffoldMessenger.of(context)
+                ..hideCurrentSnackBar()
+                ..showSnackBar(
+                  SnackBar(
+                    content: Text('Kamu menekan menu ${item.title}!'),
+                  ),
+                );
+            },
         child: Container(
           padding: const EdgeInsets.all(16),
           child: Column(
