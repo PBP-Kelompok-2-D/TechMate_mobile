@@ -3,6 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:techmate_mobile/config.dart';
 import 'package:techmate_mobile/models/profile.dart';
 import 'package:techmate_mobile/models/report.dart';
+import 'package:techmate_mobile/models/market.dart';
 
 class ApiException implements Exception {
   const ApiException(this.statusCode, this.message);
@@ -127,5 +128,34 @@ class ApiClient {
     _ensureSuccess(response);
     final decoded = jsonDecode(response.body) as Map<String, dynamic>;
     return Report.fromJson(decoded);
+  }
+
+  Future<Market> getProductDetail(String productId) async {
+    final response = await _client.get(
+      _uri('/api/v1/market/$productId/'),
+      headers: const {'Accept': 'application/json'},
+    );
+    _ensureSuccess(response);
+    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+    return Market.fromJson(decoded);
+  }
+
+  Future<Market> createProduct(
+    Market market,
+    String productId, {
+    required String token,
+  }) async {
+    final response = await _client.post(
+      _uri('/api/v1/market/$productId/report/'),
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json; charset=UTF-8',
+        'Authorization': 'Token $token',
+      },
+      body: jsonEncode(market.toJson()),
+    );
+    _ensureSuccess(response);
+    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+    return Market.fromJson(decoded);
   }
 }
