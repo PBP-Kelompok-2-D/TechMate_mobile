@@ -7,6 +7,55 @@ Sebuah Aplikasi berbasis komunitas untuk mendukung gaya hidup berkelanjutan (*Su
 > [Figma](https://www.figma.com/design/caLUNONMKw3LSA9SsnYega/TechMate?node-id=0-1&t=SADg5riyhZINLyCG-1)
 ---
 
+
+## Setup
+
+
+- URL Website: [https://vebian-francois-techmate.pws.cs.ui.ac.id](https://vebian-francois-techmate.pws.cs.ui.ac.id/)
+- Endpoint: https://vebian-francois-techmate.pws.cs.ui.ac.id/api/v1/
+- Repo Backend: https://github.com/PBP-Kelompok-2-D/TechMate.git *(sesuaikan dengan URL repositori backend kelompok)*
+
+Clone repo dan install dependensi yang dibutuhkan
+```bash
+git clone https://github.com/PBP-Kelompok-2-D/TechMate_mobile.git
+```
+
+Masuk kedalam direktori (root folder) yang baru saja diclone dan jalankan
+
+```bash
+flutter pub get
+```
+
+Siapkan file *.g.dart
+
+```bash
+dart run build_runner build --delete-conflicting-outputs
+```
+
+Untuk menjalankan aplikasi (beberapa cara)
+
+* browser chromium
+
+```bash
+flutter run -d chrome --web-port=8080 --dart-define=API_BASE_URL=https://vebian-francois-techmate.pws.cs.ui.ac.id
+```
+
+* Android lewat kabel (debugging)
+
+```bash
+flutter run --dart-define=API_BASE_URL=https://vebian-francois-techmate.pws.cs.ui.ac.id
+```
+
+* atau jika ingin menjalankan secara lokal dengan membuat database sendiri dari repo backend sebelumnya
+
+```bash
+flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000
+```
+
+> Pastikan anda memiliki flutter, dart dan tempat untuk menjalankannya (browser chromium, android Studio, dll)
+
+
+
 ## 1. Latar Belakang & Deskripsi Masalah 🔍
 
 Limbah elektronik (*e-waste*) merupakan salah satu kategori limbah dengan pertumbuhan paling pesat di dunia. Di kalangan mahasiswa dan masyarakat umum, pergantian perangkat elektronik sering kali terjadi secara prematur akibat:
@@ -38,12 +87,20 @@ Aplikasi membagi hak akses ke dalam 2 kategori:
 ---
 
 ## 3. Integrasi REST API Dari PWS 🌐
-Saat ini aplikasi akan menerima data yang didapat dari komunikasi via REST API yang telah dibuat pada website TechMate, tetapi belum mengimplementasikannya karena masih belum di ajarkan.
-Daftar endpoint:
-> https://vebian-francois-techmate.pws.cs.ui.ac.id/api/v1/profile/
 
+Aplikasi **TechMate_Mobile** terhubung dengan REST API backend Django pada PWS (`https://vebian-francois-techmate.pws.cs.ui.ac.id`) menggunakan format **JSON** dan autentikasi token (`Authorization: Token <token>`).
 
-> ... (Coming Soon)
+### - Daftar *endpoint* untuk modul **Vebian** (Authentication, Profile dan Report)
+
+| Endpoint | HTTP Method | Kegunaan |
+| :--- | :---: | :--- |
+| `/api/v1/auth/token/` | `POST` | Login pengguna untuk mendapatkan `token` autentikasi dan `profile_id`. |
+| `/api/v1/auth/logout/` | `POST` | Logout pengguna dengan menghapus `token` aktif dari server. |
+| `/api/v1/profile/` | `GET` | Mengambil daftar profil pengguna (mendukung filter) |
+| `/api/v1/profile/<uuid:profile_id>/` | `GET` | Mengambil detail profil pengguna berdasarkan `profile_id` |
+| `/api/v1/profile/<uuid:profile_id>/` | `PUT`, `PATCH` | Memperbarui data profil milik user yang sedang login. |
+| `/api/v1/profile/<uuid:profile_id>/report/` | `POST` | Mengirim laporan pelanggaran terhadap pengguna lain |
+| `/api/v1/reports/` | `GET` | Mengambil daftar laporan pengguna (khusus admin/*superuser*). |
 
 ---
 
@@ -68,3 +125,11 @@ Daftar endpoint:
 - **Muhammad Naufal Rizki Fadhlurrahman** - 2506623490
 - **Rasya Al Hawari** - 2506534176
 - **Vebian Francois Ariftya Manurung** - 2506543363
+
+## AI
+- **Vebian Francois Ariftya Manurung**
+   - Saya menggunakan AI model GEMINI pada pengerjaan tugas ini dan modul saya, terlebih dalam hal update dan memasukkan input id/username untuk mencari profile pengguna diri maupun orang lain. Lalu saya juga memakai bantuan AI untuk merged modul teman saya yang lain.
+   
+## Bonus (Video)
+
+https://drive.google.com/file/d/1QicCcgRdEoSgYGP19qG37Yh4TXXqQJyN/view?usp=drivesdk
