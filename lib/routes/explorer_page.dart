@@ -19,6 +19,18 @@ class _ExplorerPageState extends State<ExplorerPage> {
   bool _loading = true;
   String? _error;
 
+  // Filter aktif — meniru form filter di halaman /explorer versi web.
+  int? _minRam;
+  int? _minStorage;
+  int? _minVram;
+  String _useCase = '';
+
+  bool get _hasActiveFilters =>
+      _minRam != null ||
+      _minStorage != null ||
+      _minVram != null ||
+      _useCase.isNotEmpty;
+
   @override
   void initState() {
     super.initState();
@@ -67,6 +79,18 @@ class _ExplorerPageState extends State<ExplorerPage> {
           ),
         ),
         backgroundColor: Theme.of(context).colorScheme.primary,
+        actions: [
+          IconButton(
+            icon: Icon(
+              Icons.filter_list_rounded,
+              color: _hasActiveFilters
+                  ? Colors.lightBlueAccent
+                  : Colors.white70,
+            ),
+            tooltip: 'Filter',
+            onPressed: _showFilterSheet,
+          ),
+        ],
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
@@ -88,29 +112,61 @@ class _ExplorerPageState extends State<ExplorerPage> {
                     ],
                   ),
                 )
-              : RefreshIndicator(
-                  onRefresh: _fetchLaptops,
-                  child: _laptops.isEmpty
-                      ? ListView(
-                          children: const [
-                            SizedBox(height: 100),
-                            Center(
-                              child: Text(
-                                'Tidak ada laptop ditemukan.',
-                                style: TextStyle(color: Colors.white60),
-                              ),
-                            ),
-                          ],
-                        )
-                      : ListView.builder(
-                          padding: const EdgeInsets.fromLTRB(16, 12, 16, 80),
-                          itemCount: _laptops.length,
-                          itemBuilder: (context, index) {
-                            return _buildLaptopCard(_laptops[index]);
-                          },
-                        ),
-                ),
+              : _buildResults(),
       bottomNavigationBar: const BottomNav(currentIndex: 1),
+    );
+  }
+
+  Widget _buildResults() {
+    final laptops = filterLaptops(
+      _laptops,
+      minRamGb: _minRam,
+      minStorageGb: _minStorage,
+      minVramGb: _minVram,
+      useCase: _useCase,
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+          child: Text(
+            '${laptops.length} laptop ditemukan.',
+            style: const TextStyle(
+              color: Colors.white60,
+              fontSize: 13,
+            ),
+          ),
+        ),
+        Expanded(
+          child: RefreshIndicator(
+            onRefresh: _fetchLaptops,
+            child: laptops.isEmpty
+                ? ListView(
+                    children: [
+                      const SizedBox(height: 100),
+                      Center(
+                        child: Text(
+                          _laptops.isEmpty
+                              ? 'Tidak ada laptop ditemukan.'
+                              : 'Tidak ada laptop yang cocok dengan filter.',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(color: Colors.white60),
+                        ),
+                      ),
+                    ],
+                  )
+                : ListView.builder(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 80),
+                    itemCount: laptops.length,
+                    itemBuilder: (context, index) {
+                      return _buildLaptopCard(laptops[index]);
+                    },
+                  ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -215,6 +271,190 @@ class _ExplorerPageState extends State<ExplorerPage> {
         useCase,
         style: const TextStyle(color: Colors.white70, fontSize: 11),
       ),
+    );
+  }
+
+  /// Bottom sheet filter — padanan mobile dari form filter /explorer di web.
+  void _showFilterSheet() {
+    int? minRam = _minRam;
+    int? minStorage = _minStorage;
+    int? minVram = _minVram;
+    String useCase = _useCase;
+
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: const Color(0xFF0B1C2D),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (sheetContext) {
+        return StatefulBuilder(
+          builder: (sheetContext, setSheetState) {
+            return SafeArea(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Filter Laptop',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    _buildFilterDropdown<int>(
+                      label: 'RAM',
+                      value: minRam,
+                      items: [
+                        const DropdownMenuItem<int>(
+                          value: null,
+                          child: Text('Any'),
+                        ),
+                        ...[4, 8, 16, 32, 64].map(
+                          (v) => DropdownMenuItem<int>(
+                            value: v,
+                            child: Text('$v GB'),
+                          ),
+                        ),
+                      ],
+                      onChanged: (v) => setSheetState(() => minRam = v),
+                    ),
+                    const SizedBox(height: 10),
+                    _buildFilterDropdown<int>(
+                      label: 'Storage',
+                      value: minStorage,
+                      items: [
+                        const DropdownMenuItem<int>(
+                          value: null,
+                          child: Text('Any'),
+                        ),
+                        ...[256, 512, 1024, 2048].map(
+                          (v) => DropdownMenuItem<int>(
+                            value: v,
+                            child: Text(
+                              v == 1024 ? '1 TB' : v == 2048 ? '2 TB' : '$v GB',
+                            ),
+                          ),
+                        ),
+                      ],
+                      onChanged: (v) => setSheetState(() => minStorage = v),
+                    ),
+                    const SizedBox(height: 10),
+                    _buildFilterDropdown<int>(
+                      label: 'VRAM',
+                      value: minVram,
+                      items: [
+                        const DropdownMenuItem<int>(
+                          value: null,
+                          child: Text('Any'),
+                        ),
+                        ...[0, 2, 4, 6, 8, 16].map(
+                          (v) => DropdownMenuItem<int>(
+                            value: v,
+                            child: Text(
+                              v == 0 ? 'No dedicated GPU' : '$v GB',
+                            ),
+                          ),
+                        ),
+                      ],
+                      onChanged: (v) => setSheetState(() => minVram = v),
+                    ),
+                    const SizedBox(height: 10),
+                    _buildFilterDropdown<String>(
+                      label: 'Intended Use',
+                      value: useCase,
+                      items: [
+                        const DropdownMenuItem<String>(
+                          value: '',
+                          child: Text('Any'),
+                        ),
+                        ...[
+                          'Gaming',
+                          'Video Editing',
+                          'Graphic Design',
+                          'Programming',
+                          'Office',
+                          'Student',
+                        ].map(
+                          (v) => DropdownMenuItem<String>(
+                            value: v,
+                            child: Text(v),
+                          ),
+                        ),
+                      ],
+                      onChanged: (v) => setSheetState(() => useCase = v ?? ''),
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        TextButton(
+                          onPressed: () => setSheetState(() {
+                            minRam = null;
+                            minStorage = null;
+                            minVram = null;
+                            useCase = '';
+                          }),
+                          child: const Text('Reset'),
+                        ),
+                        const SizedBox(width: 8),
+                        ElevatedButton(
+                          onPressed: () {
+                            setState(() {
+                              _minRam = minRam;
+                              _minStorage = minStorage;
+                              _minVram = minVram;
+                              _useCase = useCase;
+                            });
+                            Navigator.pop(sheetContext);
+                          },
+                          child: const Text('Terapkan'),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildFilterDropdown<T>({
+    required String label,
+    required T? value,
+    required List<DropdownMenuItem<T>> items,
+    required ValueChanged<T?> onChanged,
+  }) {
+    return DropdownButtonFormField<T>(
+      value: value,
+      isExpanded: true,
+      dropdownColor: const Color(0xFF0B1C2D),
+      style: const TextStyle(color: Colors.white, fontSize: 14),
+      decoration: InputDecoration(
+        labelText: label,
+        labelStyle: const TextStyle(color: Colors.white60, fontSize: 13),
+        filled: true,
+        fillColor: const Color(0xFF001920),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: Colors.white12),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: Colors.white12),
+        ),
+      ),
+      items: items,
+      onChanged: onChanged,
     );
   }
 }
