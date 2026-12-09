@@ -65,6 +65,32 @@ class ApiClient {
     return Profile.fromJson(decoded);
   }
 
+  Future<Profile> updateProfile(
+    String profileId, {
+    required String bio,
+    String? avatar,
+    required String token,
+  }) async {
+    final trimmedAvatar = avatar?.trim();
+    final response = await _client.patch(
+      _uri('/api/v1/profile/$profileId/'),
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json; charset=UTF-8',
+        'Authorization': 'Token $token',
+      },
+      body: jsonEncode({
+        'bio': bio,
+        'avatar': (trimmedAvatar == null || trimmedAvatar.isEmpty)
+            ? null
+            : trimmedAvatar,
+      }),
+    );
+    _ensureSuccess(response);
+    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+    return Profile.fromJson(decoded);
+  }
+
   Future<Report> createReport(
     Report report,
     String profileId, {
