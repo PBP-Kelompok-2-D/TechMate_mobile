@@ -87,4 +87,67 @@ void main() {
       expect(laptop.recommendedFor, '');
     });
   });
+
+  group('filterLaptops', () {
+    final laptops = [
+      Laptop(
+        name: 'Budget',
+        cpu: 'Intel Core i3',
+        price: 300,
+        ramGb: 4,
+        vramGb: 0,
+        storageGb: 1024,
+        recommendedFor: 'Programming, Office',
+      ),
+      Laptop(
+        name: 'Gaming',
+        cpu: 'Intel Core i7',
+        price: 1500,
+        ramGb: 16,
+        vramGb: 2,
+        storageGb: 512,
+        recommendedFor: 'Gaming',
+      ),
+      Laptop(
+        name: 'Office',
+        cpu: 'Intel Core i5',
+        price: 500,
+        ramGb: 8,
+        vramGb: 0,
+        storageGb: 256,
+        recommendedFor: 'Office, Student',
+      ),
+    ];
+
+    test('returns everything when no filter is set', () {
+      expect(filterLaptops(laptops), hasLength(3));
+    });
+
+    test('filters by minimum RAM, storage, and VRAM', () {
+      expect(filterLaptops(laptops, minRamGb: 8), hasLength(2));
+      expect(filterLaptops(laptops, minStorageGb: 512), hasLength(2));
+      // minVramGb 0 berarti "No dedicated GPU".
+      expect(filterLaptops(laptops, minVramGb: 0), hasLength(2));
+      // Laptop tanpa GPU dedikasi tidak lolos filter VRAM >= 2.
+      expect(filterLaptops(laptops, minVramGb: 2), hasLength(1));
+    });
+
+    test('matches use case case-insensitively', () {
+      expect(filterLaptops(laptops, useCase: 'gaming'), hasLength(1));
+      expect(filterLaptops(laptops, useCase: 'Office'), hasLength(2));
+      expect(filterLaptops(laptops, useCase: 'Video Editing'), isEmpty);
+    });
+
+    test('combines multiple filters', () {
+      final result = filterLaptops(
+        laptops,
+        minRamGb: 8,
+        minStorageGb: 256,
+        minVramGb: 0,
+        useCase: 'Office',
+      );
+      expect(result, hasLength(1));
+      expect(result.single.name, 'Office');
+    });
+  });
 }

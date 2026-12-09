@@ -62,3 +62,44 @@ class Laptop {
     return 0;
   }
 }
+
+/// Menyaring daftar laptop berdasarkan kebutuhan pengguna — versi client-side
+/// dari logika filter `explorer_search` di TechMate web: minimum RAM/storage/
+/// VRAM dan pencocokan use case (substring, case-insensitive).
+///
+/// Catatan: opsi VRAM `0` di web ("No dedicated GPU") tidak sengaja tidak
+/// menyaring apa pun karena string `"0"` dianggap truthy di Python. Di sini
+/// kita mengikuti maksud labelnya: laptop harus tanpa GPU dedikasi
+/// (`vramGb == 0`).
+List<Laptop> filterLaptops(
+  List<Laptop> laptops, {
+  int? minRamGb,
+  int? minStorageGb,
+  int? minVramGb,
+  String useCase = '',
+}) {
+  final query = useCase.trim().toLowerCase();
+  return laptops.where((laptop) {
+    if (minRamGb != null && minRamGb > 0 && laptop.ramGb < minRamGb) {
+      return false;
+    }
+    if (minStorageGb != null &&
+        minStorageGb > 0 &&
+        laptop.storageGb < minStorageGb) {
+      return false;
+    }
+    if (minVramGb != null) {
+      if (minVramGb == 0) {
+        // "No dedicated GPU": laptop tidak boleh punya GPU dedikasi.
+        if (laptop.vramGb != 0) return false;
+      } else if (laptop.vramGb < minVramGb) {
+        return false;
+      }
+    }
+    if (query.isNotEmpty &&
+        !laptop.recommendedFor.toLowerCase().contains(query)) {
+      return false;
+    }
+    return true;
+  }).toList();
+}
