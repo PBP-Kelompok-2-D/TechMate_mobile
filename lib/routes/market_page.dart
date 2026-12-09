@@ -48,9 +48,7 @@ class _MarketPageState extends State<MarketPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Market'),
-      ),
+      appBar: AppBar(title: const Text('Market')),
       body: RefreshIndicator(
         onRefresh: _refreshItems,
         child: FutureBuilder<List<Market>>(
@@ -96,10 +94,11 @@ class _MarketPageState extends State<MarketPage> {
             return ListView.separated(
               padding: const EdgeInsets.all(12),
               itemCount: items.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 8),
+              separatorBuilder: (_, _) => const SizedBox(height: 8),
               itemBuilder: (context, index) {
                 final Market item = items[index];
-                final String title = (item.name != null && item.name!.isNotEmpty)
+                final String title =
+                    (item.name != null && item.name!.isNotEmpty)
                     ? item.name!
                     : 'Item #${item.id ?? index + 1}';
 
@@ -142,10 +141,7 @@ class _MarketPageState extends State<MarketPage> {
 class MarketDetailPage extends StatelessWidget {
   static const String routeName = '/market/detail';
 
-  const MarketDetailPage({
-    super.key,
-    required this.item,
-  });
+  const MarketDetailPage({super.key, required this.item});
 
   final Market item;
 

@@ -12,8 +12,7 @@ class Report {
     this.createdAt,
   });
 
-  factory Report.fromJson(Map<String, dynamic> json) =>
-      _$ReportFromJson(json);
+  factory Report.fromJson(Map<String, dynamic> json) => _$ReportFromJson(json);
 
   @JsonKey(includeToJson: false)
   final String? id;

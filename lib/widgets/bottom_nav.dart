@@ -51,9 +51,7 @@ class BottomNav extends StatelessWidget {
               if (currentIndex != 1) {
                 Navigator.pushReplacement(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => const ExplorerPage(),
-                  ),
+                  MaterialPageRoute(builder: (context) => const ExplorerPage()),
                 );
               }
             },

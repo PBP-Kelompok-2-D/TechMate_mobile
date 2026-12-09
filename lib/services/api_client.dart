@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
 import 'package:techmate_mobile/config.dart';
 import 'package:techmate_mobile/models/profile.dart';
@@ -21,7 +22,7 @@ class ApiClient {
 
   final http.Client _client;
   final String baseUrl;
-    
+
   Uri _uri(String path) => Uri.parse('$baseUrl$path');
 
   void _ensureSuccess(http.Response response) {
@@ -31,7 +32,10 @@ class ApiClient {
     throw ApiException(response.statusCode, response.body);
   }
 
-  Future<({String token, String profileId})> obtainToken(String username, String password) async {
+  Future<({String token, String profileId})> obtainToken(
+    String username,
+    String password,
+  ) async {
     final response = await _client.post(
       _uri('/api/v1/auth/token/'),
       headers: const {
@@ -67,9 +71,8 @@ class ApiClient {
   }
 
   Future<String?> getProfileIdByUsername(String username) async {
-    final uri = _uri('/api/v1/profile/').replace(
-      queryParameters: {'username': username},
-    );
+    final uri = _uri('/api/v1/profile/')
+        .replace(queryParameters: {'username': username});
     final response = await _client.get(
       uri,
       headers: const {'Accept': 'application/json'},

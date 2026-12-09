@@ -9,8 +9,9 @@ Future<void> openUserProfileByUsername(
 ) async {
   final messenger = ScaffoldMessenger.of(context);
   try {
-    final profileId =
-        await context.read<ApiClient>().getProfileIdByUsername(username);
+    final profileId = await context.read<ApiClient>().getProfileIdByUsername(
+      username,
+    );
     if (!context.mounted) return;
 
     if (profileId == null) {
@@ -24,16 +25,12 @@ Future<void> openUserProfileByUsername(
 
     await Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => ProfilePage(profileId: profileId),
-      ),
+      MaterialPageRoute(builder: (_) => ProfilePage(profileId: profileId)),
     );
   } catch (e) {
     if (!context.mounted) return;
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text('Gagal membuka profil: $e')),
-      );
+      ..showSnackBar(SnackBar(content: Text('Gagal membuka profil: $e')));
   }
 }

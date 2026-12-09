@@ -73,10 +73,7 @@ class _ExplorerPageState extends State<ExplorerPage> {
       appBar: AppBar(
         title: const Text(
           'Explorer',
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
         backgroundColor: Theme.of(context).colorScheme.primary,
         actions: [
@@ -95,24 +92,24 @@ class _ExplorerPageState extends State<ExplorerPage> {
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _error != null
-              ? Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        _error!,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(color: Colors.white70),
-                      ),
-                      const SizedBox(height: 10),
-                      ElevatedButton(
-                        onPressed: _fetchLaptops,
-                        child: const Text('Muat Ulang'),
-                      ),
-                    ],
+          ? Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    _error!,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: Colors.white70),
                   ),
-                )
-              : _buildResults(),
+                  const SizedBox(height: 10),
+                  ElevatedButton(
+                    onPressed: _fetchLaptops,
+                    child: const Text('Muat Ulang'),
+                  ),
+                ],
+              ),
+            )
+          : _buildResults(),
       bottomNavigationBar: const BottomNav(currentIndex: 1),
     );
   }
@@ -133,10 +130,7 @@ class _ExplorerPageState extends State<ExplorerPage> {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
           child: Text(
             '${laptops.length} laptop ditemukan.',
-            style: const TextStyle(
-              color: Colors.white60,
-              fontSize: 13,
-            ),
+            style: const TextStyle(color: Colors.white60, fontSize: 13),
           ),
         ),
         Expanded(
@@ -198,10 +192,7 @@ class _ExplorerPageState extends State<ExplorerPage> {
               laptop.cpu,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: Colors.white60,
-                fontSize: 13,
-              ),
+              style: const TextStyle(color: Colors.white60, fontSize: 13),
             ),
             const SizedBox(height: 8),
             Text(
@@ -218,7 +209,9 @@ class _ExplorerPageState extends State<ExplorerPage> {
                 _buildSpecChip(Icons.memory_rounded, '${laptop.ramGb} GB RAM'),
                 const SizedBox(width: 8),
                 _buildSpecChip(
-                    Icons.videogame_asset_rounded, '${laptop.vramGb} GB VRAM'),
+                  Icons.videogame_asset_rounded,
+                  '${laptop.vramGb} GB VRAM',
+                ),
                 const SizedBox(width: 8),
                 _buildSpecChip(Icons.storage_rounded, '${laptop.storageGb} GB'),
               ],
@@ -336,7 +329,11 @@ class _ExplorerPageState extends State<ExplorerPage> {
                           (v) => DropdownMenuItem<int>(
                             value: v,
                             child: Text(
-                              v == 1024 ? '1 TB' : v == 2048 ? '2 TB' : '$v GB',
+                              v == 1024
+                                  ? '1 TB'
+                                  : v == 2048
+                                  ? '2 TB'
+                                  : '$v GB',
                             ),
                           ),
                         ),
@@ -355,9 +352,7 @@ class _ExplorerPageState extends State<ExplorerPage> {
                         ...[0, 2, 4, 6, 8, 16].map(
                           (v) => DropdownMenuItem<int>(
                             value: v,
-                            child: Text(
-                              v == 0 ? 'No dedicated GPU' : '$v GB',
-                            ),
+                            child: Text(v == 0 ? 'No dedicated GPU' : '$v GB'),
                           ),
                         ),
                       ],
@@ -442,8 +437,7 @@ class _ExplorerPageState extends State<ExplorerPage> {
         labelStyle: const TextStyle(color: Colors.white60, fontSize: 13),
         filled: true,
         fillColor: const Color(0xFF001920),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: const BorderSide(color: Colors.white12),

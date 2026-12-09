@@ -8,10 +8,7 @@ import 'package:techmate_mobile/widgets/auth_guard.dart';
 class ProfileEditFormPage extends StatefulWidget {
   final Profile profile;
 
-  const ProfileEditFormPage({
-    super.key,
-    required this.profile,
-  });
+  const ProfileEditFormPage({super.key, required this.profile});
 
   @override
   State<ProfileEditFormPage> createState() => _ProfileEditFormPageState();
@@ -54,11 +51,11 @@ class _ProfileEditFormPageState extends State<ProfileEditFormPage> {
 
     try {
       await context.read<ApiClient>().updateProfile(
-            profileId,
-            bio: _bio.trim(),
-            avatar: _avatar.trim(),
-            token: token,
-          );
+        profileId,
+        bio: _bio.trim(),
+        avatar: _avatar.trim(),
+        token: token,
+      );
       if (!mounted) return;
 
       showDialog(
@@ -71,7 +68,10 @@ class _ProfileEditFormPageState extends State<ProfileEditFormPage> {
               TextButton(
                 onPressed: () {
                   Navigator.pop(dialogContext); // tutup dialog
-                  Navigator.pop(context, true); // kembali ke ProfilePage dengan sinyal sukses
+                  Navigator.pop(
+                    context,
+                    true,
+                  ); // kembali ke ProfilePage dengan sinyal sukses
                 },
                 child: const Text('OK'),
               ),
@@ -88,7 +88,9 @@ class _ProfileEditFormPageState extends State<ProfileEditFormPage> {
           ..hideCurrentSnackBar()
           ..showSnackBar(
             const SnackBar(
-              content: Text('Sesi tidak valid atau habis. Silakan login ulang.'),
+              content: Text(
+                'Sesi tidak valid atau habis. Silakan login ulang.',
+              ),
             ),
           );
       } else if (e.statusCode == 403) {
@@ -96,7 +98,9 @@ class _ProfileEditFormPageState extends State<ProfileEditFormPage> {
           ..hideCurrentSnackBar()
           ..showSnackBar(
             const SnackBar(
-              content: Text('Anda tidak memiliki izin untuk mengedit profil ini.'),
+              content: Text(
+                'Anda tidak memiliki izin untuk mengedit profil ini.',
+              ),
             ),
           );
       } else {
@@ -112,9 +116,7 @@ class _ProfileEditFormPageState extends State<ProfileEditFormPage> {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text('Terjadi kesalahan: $e')),
-        );
+        ..showSnackBar(SnackBar(content: Text('Terjadi kesalahan: $e')));
     } finally {
       if (mounted) {
         setState(() {
@@ -132,10 +134,7 @@ class _ProfileEditFormPageState extends State<ProfileEditFormPage> {
       appBar: AppBar(
         title: const Text(
           'Edit Profile',
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
         backgroundColor: darkCardColor,
         centerTitle: true,
@@ -207,15 +206,23 @@ class _ProfileEditFormPageState extends State<ProfileEditFormPage> {
                 decoration: InputDecoration(
                   labelText: 'URL Foto Profil / Avatar (Opsional)',
                   hintText: 'https://example.com/avatar.jpg',
-                  floatingLabelStyle: const TextStyle(color: Colors.lightBlueAccent),
+                  floatingLabelStyle: const TextStyle(
+                    color: Colors.lightBlueAccent,
+                  ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5),
-                    borderSide: const BorderSide(color: Colors.white, width: 1.0),
+                    borderSide: const BorderSide(
+                      color: Colors.white,
+                      width: 1.0,
+                    ),
                   ),
 
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5),
-                    borderSide: const BorderSide(color: Colors.lightBlueAccent, width: 2.0),
+                    borderSide: const BorderSide(
+                      color: Colors.lightBlueAccent,
+                      width: 2.0,
+                    ),
                   ),
                 ),
                 onChanged: (String? value) {
@@ -242,15 +249,23 @@ class _ProfileEditFormPageState extends State<ProfileEditFormPage> {
                   labelText: 'Bio',
                   hintText: 'Ceritakan singkat tentang dirimu...',
                   alignLabelWithHint: true,
-                  floatingLabelStyle: const TextStyle(color: Colors.lightBlueAccent),
+                  floatingLabelStyle: const TextStyle(
+                    color: Colors.lightBlueAccent,
+                  ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5),
-                    borderSide: const BorderSide(color: Colors.white, width: 1.0),
+                    borderSide: const BorderSide(
+                      color: Colors.white,
+                      width: 1.0,
+                    ),
                   ),
 
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5),
-                    borderSide: const BorderSide(color: Colors.lightBlueAccent, width: 2.0),
+                    borderSide: const BorderSide(
+                      color: Colors.lightBlueAccent,
+                      width: 2.0,
+                    ),
                   ),
                 ),
                 onChanged: (String? value) {

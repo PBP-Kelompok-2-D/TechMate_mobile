@@ -36,16 +36,14 @@ class _ReportFormPageState extends State<ReportFormPage> {
       _isSubmitting = true;
     });
 
-    final newReport = Report(
-      description: _description.trim(),
-    );
+    final newReport = Report(description: _description.trim());
 
     try {
       await context.read<ApiClient>().createReport(
-            newReport,
-            widget.profileId,
-            token: token,
-          );
+        newReport,
+        widget.profileId,
+        token: token,
+      );
       if (!mounted) return;
 
       showDialog(
@@ -78,7 +76,9 @@ class _ReportFormPageState extends State<ReportFormPage> {
           ..hideCurrentSnackBar()
           ..showSnackBar(
             const SnackBar(
-              content: Text('Sesi tidak valid atau habis. Silakan login ulang.'),
+              content: Text(
+                'Sesi tidak valid atau habis. Silakan login ulang.',
+              ),
             ),
           );
       } else {
@@ -94,9 +94,7 @@ class _ReportFormPageState extends State<ReportFormPage> {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text('Terjadi kesalahan: $e')),
-        );
+        ..showSnackBar(SnackBar(content: Text('Terjadi kesalahan: $e')));
     } finally {
       if (mounted) {
         setState(() {
@@ -114,10 +112,7 @@ class _ReportFormPageState extends State<ReportFormPage> {
       appBar: AppBar(
         title: const Text(
           'Report User',
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
         backgroundColor: darkCardColor,
         centerTitle: true,
@@ -174,17 +169,26 @@ class _ReportFormPageState extends State<ReportFormPage> {
                 maxLines: 5,
                 decoration: InputDecoration(
                   labelText: 'Alasan Laporan',
-                  hintText: 'Jelaskan pelanggaran atau perilaku yang dilaporkan...',
+                  hintText:
+                      'Jelaskan pelanggaran atau perilaku yang dilaporkan...',
                   alignLabelWithHint: true,
-                  floatingLabelStyle: const TextStyle(color: Colors.lightBlueAccent),
+                  floatingLabelStyle: const TextStyle(
+                    color: Colors.lightBlueAccent,
+                  ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5),
-                    borderSide: const BorderSide(color: Colors.white, width: 1.0),
+                    borderSide: const BorderSide(
+                      color: Colors.white,
+                      width: 1.0,
+                    ),
                   ),
 
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5),
-                    borderSide: const BorderSide(color: Colors.lightBlueAccent, width: 2.0),
+                    borderSide: const BorderSide(
+                      color: Colors.lightBlueAccent,
+                      width: 2.0,
+                    ),
                   ),
                 ),
                 onChanged: (String? value) {

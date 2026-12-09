@@ -23,7 +23,8 @@ class ForumComment {
       id: json['id'] as int,
       author: json['author'] as String? ?? 'Anonim',
       content: json['content'] as String? ?? '',
-      datePosted: DateTime.tryParse(json['date_posted'] as String? ?? '') ??
+      datePosted:
+          DateTime.tryParse(json['date_posted'] as String? ?? '') ??
           DateTime.now(),
       parentId: json['parent'] as int?,
       isAuthor: json['is_author'] as bool? ?? false,
@@ -74,7 +75,7 @@ class ForumThread {
       content: json['content'] as String? ?? '',
       publishedDateTime:
           DateTime.tryParse(json['published_date_time'] as String? ?? '') ??
-              DateTime.now(),
+          DateTime.now(),
       upvotesCount: json['upvotes_count'] as int? ?? 0,
       commentsCount: json['comments_count'] as int? ?? 0,
       isUpvoted: json['is_upvoted'] as bool? ?? false,
@@ -141,7 +142,8 @@ class GadgetReview {
       rating: json['rating'] as int? ?? 5,
       isDurable: json['is_durable'] as bool? ?? true,
       reviewText: json['review_text'] as String? ?? '',
-      createdAt: DateTime.tryParse(json['created_at'] as String? ?? '') ??
+      createdAt:
+          DateTime.tryParse(json['created_at'] as String? ?? '') ??
           DateTime.now(),
       isAuthor: json['is_author'] as bool? ?? false,
     );

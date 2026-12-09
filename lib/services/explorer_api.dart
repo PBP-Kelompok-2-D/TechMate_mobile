@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
 import 'package:techmate_mobile/models/explorer_models.dart';
 import 'package:techmate_mobile/services/api_client.dart';
@@ -45,9 +46,6 @@ extension ExplorerApi on ApiClient {
       items = const [];
     }
 
-    return items
-        .whereType()
-        .map((item) => Laptop.fromJson(item))
-        .toList();
+    return items.whereType().map((item) => Laptop.fromJson(item)).toList();
   }
 }

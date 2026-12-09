@@ -35,12 +35,12 @@ class _CreateReviewPageState extends State<CreateReviewPage> {
     setState(() => _isSubmitting = true);
     try {
       final GadgetReview created = await context.read<ApiClient>().createReview(
-            deviceName: _deviceController.text.trim(),
-            rating: _rating,
-            isDurable: _isDurable,
-            reviewText: _reviewController.text.trim(),
-            token: token,
-          );
+        deviceName: _deviceController.text.trim(),
+        rating: _rating,
+        isDurable: _isDurable,
+        reviewText: _reviewController.text.trim(),
+        token: token,
+      );
       if (!mounted) return;
       Navigator.pop(context, created);
     } on ApiException catch (e) {
@@ -50,9 +50,8 @@ class _CreateReviewPageState extends State<CreateReviewPage> {
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Terjadi kesalahan: $e')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Terjadi kesalahan: $e')));
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
     }

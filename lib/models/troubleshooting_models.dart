@@ -1,6 +1,5 @@
 /// Model data untuk modul Troubleshooting.
 /// Sumber data: /api/v1/troubleshooting/ (Django REST Framework).
-
 /// Pilihan filter yang sama dengan `TroubleshootingArticle` di Django.
 class TroubleshootingChoices {
   static const Map<String, String> devices = {
@@ -56,7 +55,8 @@ class ArticleFeedback {
       isSolved: json['is_solved'] as bool? ?? false,
       actualRepairCost: json['actual_repair_cost'] as int?,
       comment: json['comment'] as String? ?? '',
-      createdAt: DateTime.tryParse(json['created_at'] as String? ?? '') ??
+      createdAt:
+          DateTime.tryParse(json['created_at'] as String? ?? '') ??
           DateTime.now(),
       isAuthor: json['is_author'] as bool? ?? false,
     );
@@ -189,10 +189,7 @@ class TroubleshootingArticle {
     );
   }
 
-  TroubleshootingArticle copyWith({
-    bool? isBookmarked,
-    int? helpfulCount,
-  }) {
+  TroubleshootingArticle copyWith({bool? isBookmarked, int? helpfulCount}) {
     return TroubleshootingArticle(
       id: id,
       slug: slug,

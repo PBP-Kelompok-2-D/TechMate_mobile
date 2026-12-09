@@ -21,24 +21,18 @@ class ItemCard extends StatelessWidget {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
             ..showSnackBar(
-              SnackBar(
-                content: Text('Kamu menekan menu ${item.title}!'),
-              ),
+              SnackBar(content: Text('Kamu menekan menu ${item.title}!')),
             );
 
           if (item.title == 'Tech Forum') {
             Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (context) => const ForumPage(),
-              ),
+              MaterialPageRoute(builder: (context) => const ForumPage()),
             );
           } else if (item.title == 'Devices') {
             Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (context) => const ExplorerPage(),
-              ),
+              MaterialPageRoute(builder: (context) => const ExplorerPage()),
             );
           } else if (item.title == 'Troubleshoot') {
             Navigator.push(
@@ -50,12 +44,10 @@ class ItemCard extends StatelessWidget {
           } else if (item.title == 'Market') {
             Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (context) => const MarketPage(),
-              ),
+              MaterialPageRoute(builder: (context) => const MarketPage()),
             );
           }
-          // Tambahkan navigator lainnya disini ya, pakai else if kayak 
+          // Tambahkan navigator lainnya disini ya, pakai else if kayak
           // else if (item.title == 'Nama Page') {
         },
         child: Container(
@@ -78,20 +70,13 @@ class ItemCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     item.subtitle,
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 12,
-                    ),
+                    style: const TextStyle(color: Colors.white70, fontSize: 12),
                   ),
                 ],
               ),
               Align(
                 alignment: Alignment.bottomRight,
-                child: Icon(
-                  item.icon,
-                  color: Colors.white,
-                  size: 40,
-                ),
+                child: Icon(item.icon, color: Colors.white, size: 40),
               ),
             ],
           ),

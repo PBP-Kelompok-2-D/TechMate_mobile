@@ -61,9 +61,10 @@ class _TroubleshootingDetailPageState extends State<TroubleshootingDetailPage> {
     });
     try {
       final token = context.read<AuthState>().token;
-      final data = await context
-          .read<ApiClient>()
-          .getTroubleshootingDetail(widget.slug, token: token);
+      final data = await context.read<ApiClient>().getTroubleshootingDetail(
+        widget.slug,
+        token: token,
+      );
       if (!mounted) return;
       setState(() {
         _article = data;
@@ -129,7 +130,9 @@ class _TroubleshootingDetailPageState extends State<TroubleshootingDetailPage> {
           .toggleTroubleshootingBookmark(slug: article.slug, token: token);
       if (!mounted) return;
       setState(() => _article = article.copyWith(isBookmarked: isBookmarked));
-      _showSnack(isBookmarked ? 'Disimpan ke Bookmark' : 'Dihapus dari Bookmark');
+      _showSnack(
+        isBookmarked ? 'Disimpan ke Bookmark' : 'Dihapus dari Bookmark',
+      );
     } catch (e) {
       _showSnack('Gagal memproses bookmark: $e');
     }
@@ -139,8 +142,9 @@ class _TroubleshootingDetailPageState extends State<TroubleshootingDetailPage> {
     final article = _article;
     if (article == null || _markedHelpful) return;
     try {
-      final count =
-          await context.read<ApiClient>().markTroubleshootingHelpful(article.slug);
+      final count = await context.read<ApiClient>().markTroubleshootingHelpful(
+        article.slug,
+      );
       if (!mounted) return;
       setState(() {
         _markedHelpful = true;
@@ -170,12 +174,12 @@ class _TroubleshootingDetailPageState extends State<TroubleshootingDetailPage> {
     try {
       final token = context.read<AuthState>().token!;
       await context.read<ApiClient>().submitTroubleshootingFeedback(
-            slug: article.slug,
-            isSolved: _isSolved,
-            actualRepairCost: cost,
-            comment: comment,
-            token: token,
-          );
+        slug: article.slug,
+        isSolved: _isSolved,
+        actualRepairCost: cost,
+        comment: comment,
+        token: token,
+      );
       if (!mounted) return;
       _showSnack('Catatan pengalaman servis berhasil disimpan!');
       await _loadDetail();
@@ -211,9 +215,10 @@ class _TroubleshootingDetailPageState extends State<TroubleshootingDetailPage> {
     if (confirmed != true || !mounted) return;
 
     try {
-      await context
-          .read<ApiClient>()
-          .deleteTroubleshootingFeedback(slug: article.slug, token: token);
+      await context.read<ApiClient>().deleteTroubleshootingFeedback(
+        slug: article.slug,
+        token: token,
+      );
       if (!mounted) return;
       _showSnack('Catatan berhasil dihapus.');
       await _loadDetail();
@@ -287,7 +292,10 @@ class _TroubleshootingDetailPageState extends State<TroubleshootingDetailPage> {
           spacing: 6,
           runSpacing: 6,
           children: [
-            InfoChip(icon: Icons.devices_other_rounded, label: a.deviceTypeLabel),
+            InfoChip(
+              icon: Icons.devices_other_rounded,
+              label: a.deviceTypeLabel,
+            ),
             InfoChip(icon: Icons.category_rounded, label: a.categoryLabel),
           ],
         ),
@@ -368,7 +376,10 @@ class _TroubleshootingDetailPageState extends State<TroubleshootingDetailPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: const TextStyle(color: Colors.white54, fontSize: 11)),
+          Text(
+            label,
+            style: const TextStyle(color: Colors.white54, fontSize: 11),
+          ),
           const SizedBox(height: 6),
           value,
         ],
@@ -461,8 +472,10 @@ class _TroubleshootingDetailPageState extends State<TroubleshootingDetailPage> {
               (t) => ListTile(
                 contentPadding: EdgeInsets.zero,
                 dense: true,
-                leading: const Icon(Icons.chat_bubble_outline_rounded,
-                    color: Colors.lightBlueAccent),
+                leading: const Icon(
+                  Icons.chat_bubble_outline_rounded,
+                  color: Colors.lightBlueAccent,
+                ),
                 title: Text(
                   t.title,
                   maxLines: 2,
@@ -473,8 +486,10 @@ class _TroubleshootingDetailPageState extends State<TroubleshootingDetailPage> {
                   '${t.commentsCount} komentar · ${t.upvotesCount} upvote',
                   style: const TextStyle(color: Colors.white54, fontSize: 12),
                 ),
-                trailing: const Icon(Icons.chevron_right_rounded,
-                    color: Colors.white54),
+                trailing: const Icon(
+                  Icons.chevron_right_rounded,
+                  color: Colors.white54,
+                ),
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -571,7 +586,9 @@ class _TroubleshootingDetailPageState extends State<TroubleshootingDetailPage> {
               ),
               backgroundColor: WidgetStateProperty.resolveWith(
                 (states) => states.contains(WidgetState.selected)
-                    ? (_isSolved ? const Color(0xFF15803D) : const Color(0xFFB91C1C))
+                    ? (_isSolved
+                          ? const Color(0xFF15803D)
+                          : const Color(0xFFB91C1C))
                     : Colors.transparent,
               ),
             ),
@@ -585,8 +602,10 @@ class _TroubleshootingDetailPageState extends State<TroubleshootingDetailPage> {
             decoration: inputDecoration.copyWith(
               labelText: 'Biaya servis (Rp, opsional)',
               hintText: 'Contoh: 150000. Kosongkan jika gratis/DIY',
-              prefixIcon:
-                  const Icon(Icons.payments_outlined, color: Colors.white54),
+              prefixIcon: const Icon(
+                Icons.payments_outlined,
+                color: Colors.white54,
+              ),
             ),
           ),
           const SizedBox(height: 12),
@@ -607,10 +626,14 @@ class _TroubleshootingDetailPageState extends State<TroubleshootingDetailPage> {
               if (hasFeedback)
                 TextButton.icon(
                   onPressed: _isSubmitting ? null : _deleteFeedback,
-                  icon: const Icon(Icons.delete_outline_rounded,
-                      color: Colors.redAccent),
-                  label: const Text('Hapus',
-                      style: TextStyle(color: Colors.redAccent)),
+                  icon: const Icon(
+                    Icons.delete_outline_rounded,
+                    color: Colors.redAccent,
+                  ),
+                  label: const Text(
+                    'Hapus',
+                    style: TextStyle(color: Colors.redAccent),
+                  ),
                 ),
               const Spacer(),
               ElevatedButton.icon(
@@ -624,7 +647,9 @@ class _TroubleshootingDetailPageState extends State<TroubleshootingDetailPage> {
                         width: 16,
                         height: 16,
                         child: CircularProgressIndicator(
-                            strokeWidth: 2, color: Colors.white),
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
                       )
                     : const Icon(Icons.send_rounded, size: 18),
                 label: Text(hasFeedback ? 'Perbarui' : 'Kirim'),
@@ -656,8 +681,11 @@ class _TroubleshootingDetailPageState extends State<TroubleshootingDetailPage> {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.account_circle_rounded,
-                        size: 18, color: Colors.lightBlueAccent),
+                    const Icon(
+                      Icons.account_circle_rounded,
+                      size: 18,
+                      color: Colors.lightBlueAccent,
+                    ),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
@@ -680,7 +708,9 @@ class _TroubleshootingDetailPageState extends State<TroubleshootingDetailPage> {
                     Text(
                       f.isSolved ? 'Berhasil' : 'Belum berhasil',
                       style: TextStyle(
-                        color: f.isSolved ? Colors.greenAccent : Colors.redAccent,
+                        color: f.isSolved
+                            ? Colors.greenAccent
+                            : Colors.redAccent,
                         fontSize: 11,
                       ),
                     ),
@@ -690,7 +720,10 @@ class _TroubleshootingDetailPageState extends State<TroubleshootingDetailPage> {
                 Text(
                   f.comment,
                   style: const TextStyle(
-                      color: Colors.white, fontSize: 13, height: 1.4),
+                    color: Colors.white,
+                    fontSize: 13,
+                    height: 1.4,
+                  ),
                 ),
                 if (f.actualRepairCost != null) ...[
                   const SizedBox(height: 6),
@@ -786,27 +819,27 @@ class _TroubleshootingDetailPageState extends State<TroubleshootingDetailPage> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _errorMessage != null
-              ? Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          _errorMessage!,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(color: Colors.white70),
-                        ),
-                        const SizedBox(height: 10),
-                        ElevatedButton(
-                          onPressed: _loadDetail,
-                          child: const Text('Muat Ulang'),
-                        ),
-                      ],
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      _errorMessage!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.white70),
                     ),
-                  ),
-                )
-              : _buildContent(article!),
+                    const SizedBox(height: 10),
+                    ElevatedButton(
+                      onPressed: _loadDetail,
+                      child: const Text('Muat Ulang'),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          : _buildContent(article!),
     );
   }
 }

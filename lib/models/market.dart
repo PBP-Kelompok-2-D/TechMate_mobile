@@ -11,8 +11,7 @@ class Market {
     this.description = '',
   });
 
-  factory Market.fromJson(Map<String, dynamic> json) =>
-      _$MarketFromJson(json);
+  factory Market.fromJson(Map<String, dynamic> json) => _$MarketFromJson(json);
 
   @JsonKey(includeToJson: false)
   final String? id;

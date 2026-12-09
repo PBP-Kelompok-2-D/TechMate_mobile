@@ -49,12 +49,12 @@ class _TroubleshootingPageState extends State<TroubleshootingPage> {
     try {
       final token = context.read<AuthState>().token;
       final list = await context.read<ApiClient>().getTroubleshootingArticles(
-            query: _searchController.text,
-            device: _selectedDevice,
-            category: _selectedCategory,
-            bookmarkedOnly: _bookmarkedOnly,
-            token: token,
-          );
+        query: _searchController.text,
+        device: _selectedDevice,
+        category: _selectedCategory,
+        bookmarkedOnly: _bookmarkedOnly,
+        token: token,
+      );
       if (!mounted) return;
       setState(() {
         _articles = list;
@@ -98,16 +98,18 @@ class _TroubleshootingPageState extends State<TroubleshootingPage> {
       });
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(
-          content: Text(isBookmarked
-              ? 'Disimpan ke Bookmark'
-              : 'Dihapus dari Bookmark'),
-        ));
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              isBookmarked ? 'Disimpan ke Bookmark' : 'Dihapus dari Bookmark',
+            ),
+          ),
+        );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal memproses bookmark: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Gagal memproses bookmark: $e')));
     }
   }
 
@@ -136,7 +138,10 @@ class _TroubleshootingPageState extends State<TroubleshootingPage> {
           fillColor: _cardColor,
           prefixIcon: const Icon(Icons.search_rounded, color: Colors.white70),
           suffixIcon: IconButton(
-            icon: const Icon(Icons.arrow_forward_rounded, color: Colors.white70),
+            icon: const Icon(
+              Icons.arrow_forward_rounded,
+              color: Colors.white70,
+            ),
             onPressed: _fetchArticles,
           ),
           contentPadding: const EdgeInsets.symmetric(horizontal: 16),
@@ -168,7 +173,7 @@ class _TroubleshootingPageState extends State<TroubleshootingPage> {
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
         itemCount: entries.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 8),
+        separatorBuilder: (_, _) => const SizedBox(width: 8),
         itemBuilder: (context, index) {
           final entry = entries[index];
           final isSelected = entry.key == selected;
@@ -234,7 +239,9 @@ class _TroubleshootingPageState extends State<TroubleshootingPage> {
                       article.isBookmarked
                           ? Icons.bookmark_rounded
                           : Icons.bookmark_border_rounded,
-                      color: article.isBookmarked ? Colors.amber : Colors.white54,
+                      color: article.isBookmarked
+                          ? Colors.amber
+                          : Colors.white54,
                     ),
                     onPressed: () => _toggleBookmark(index),
                   ),
@@ -259,7 +266,10 @@ class _TroubleshootingPageState extends State<TroubleshootingPage> {
                       article.symptomsPreview,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: Colors.white60, fontSize: 13),
+                      style: const TextStyle(
+                        color: Colors.white60,
+                        fontSize: 13,
+                      ),
                     ),
                     const SizedBox(height: 12),
                     Row(
@@ -270,8 +280,11 @@ class _TroubleshootingPageState extends State<TroubleshootingPage> {
                           compact: true,
                         ),
                         const Spacer(),
-                        const Icon(Icons.payments_outlined,
-                            size: 15, color: Colors.white54),
+                        const Icon(
+                          Icons.payments_outlined,
+                          size: 15,
+                          color: Colors.white54,
+                        ),
                         const SizedBox(width: 4),
                         Text(
                           article.costRangeLabel,
@@ -325,8 +338,11 @@ class _TroubleshootingPageState extends State<TroubleshootingPage> {
           ? ListView(
               children: [
                 const SizedBox(height: 80),
-                const Icon(Icons.search_off_rounded,
-                    size: 48, color: Colors.white38),
+                const Icon(
+                  Icons.search_off_rounded,
+                  size: 48,
+                  color: Colors.white38,
+                ),
                 const SizedBox(height: 12),
                 Center(
                   child: Text(
@@ -347,7 +363,10 @@ class _TroubleshootingPageState extends State<TroubleshootingPage> {
                     padding: const EdgeInsets.only(bottom: 8),
                     child: Text(
                       '${_articles.length} panduan ditemukan',
-                      style: const TextStyle(color: Colors.white54, fontSize: 12),
+                      style: const TextStyle(
+                        color: Colors.white54,
+                        fontSize: 12,
+                      ),
                     ),
                   );
                 }

@@ -1,3 +1,5 @@
+[![CI](https://github.com/PBP-Kelompok-2-D/TechMate_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/PBP-Kelompok-2-D/TechMate_mobile/actions/workflows/main.yaml)
+
 # 📱💻 TechMate_Mobile
 
 Sebuah Aplikasi berbasis komunitas untuk mendukung gaya hidup berkelanjutan (*Sustainable Living*) melalui pencegahan limbah elektronik (*E-Waste Prevention*). Platform ini membantu mahasiswa dan masyarakat cerdas dalam memilih, merawat, dan memperpanjang masa pakai gadget (HP, Laptop, Tablet) melalui filter kebutuhan tepat sasaran, direktori perbaikan mandiri, forum komunitas, dan jual-beli gadget seken.

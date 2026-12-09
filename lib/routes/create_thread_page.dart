@@ -26,12 +26,15 @@ class _CreateThreadPageState extends State<CreateThreadPage> {
   @override
   void initState() {
     super.initState();
-    _titleController =
-        TextEditingController(text: widget.existingThread?.title ?? '');
-    _descController =
-        TextEditingController(text: widget.existingThread?.description ?? '');
-    _contentController =
-        TextEditingController(text: widget.existingThread?.content ?? '');
+    _titleController = TextEditingController(
+      text: widget.existingThread?.title ?? '',
+    );
+    _descController = TextEditingController(
+      text: widget.existingThread?.description ?? '',
+    );
+    _contentController = TextEditingController(
+      text: widget.existingThread?.content ?? '',
+    );
   }
 
   @override
@@ -76,9 +79,8 @@ class _CreateThreadPageState extends State<CreateThreadPage> {
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Terjadi kesalahan: $e')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Terjadi kesalahan: $e')));
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
     }

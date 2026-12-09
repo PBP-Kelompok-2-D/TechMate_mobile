@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
 import 'package:techmate_mobile/models/troubleshooting_models.dart';
 import 'package:techmate_mobile/services/api_client.dart';
@@ -33,12 +34,12 @@ extension TroubleshootingApi on ApiClient {
       if (category != null && category.isNotEmpty) 'category': category,
       if (bookmarkedOnly) 'bookmarked': 'true',
     };
-    final uri = Uri.parse(_tsBase).replace(
-      queryParameters: params.isEmpty ? null : params,
-    );
+    final uri = Uri.parse(_tsBase)
+        .replace(queryParameters: params.isEmpty ? null : params);
     final response = await http.get(uri, headers: _tsHeaders(token: token));
     _tsCheck(response);
-    final decoded = jsonDecode(utf8.decode(response.bodyBytes)) as List<dynamic>;
+    final decoded =
+        jsonDecode(utf8.decode(response.bodyBytes)) as List<dynamic>;
     return decoded
         .map((e) => TroubleshootingArticle.fromJson(e as Map<String, dynamic>))
         .toList();

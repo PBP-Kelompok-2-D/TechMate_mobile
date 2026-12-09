@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:techmate_mobile/services/api_client.dart';
 
 class AuthState extends ChangeNotifier {
-  AuthState(this._apiClient, {String? initialToken,String? initialProfileId})
+  AuthState(this._apiClient, {String? initialToken, String? initialProfileId})
     : _token = initialToken,
       _profileId = initialProfileId;
 

@@ -72,15 +72,23 @@ class _LoginScreenState extends State<LoginScreen> {
                 decoration: InputDecoration(
                   hintText: 'Username',
                   labelText: 'Username',
-                  floatingLabelStyle: const TextStyle(color: Colors.lightBlueAccent),
+                  floatingLabelStyle: const TextStyle(
+                    color: Colors.lightBlueAccent,
+                  ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5),
-                    borderSide: const BorderSide(color: Colors.white, width: 1.0),
+                    borderSide: const BorderSide(
+                      color: Colors.white,
+                      width: 1.0,
+                    ),
                   ),
 
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5),
-                    borderSide: const BorderSide(color: Colors.lightBlueAccent, width: 2.0),
+                    borderSide: const BorderSide(
+                      color: Colors.lightBlueAccent,
+                      width: 2.0,
+                    ),
                   ),
                 ),
                 onChanged: (value) => _username = value,
@@ -98,15 +106,23 @@ class _LoginScreenState extends State<LoginScreen> {
                 decoration: InputDecoration(
                   hintText: 'Password',
                   labelText: 'Password',
-                  floatingLabelStyle: const TextStyle(color: Colors.lightBlueAccent),
+                  floatingLabelStyle: const TextStyle(
+                    color: Colors.lightBlueAccent,
+                  ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5),
-                    borderSide: const BorderSide(color: Colors.white, width: 1.0),
+                    borderSide: const BorderSide(
+                      color: Colors.white,
+                      width: 1.0,
+                    ),
                   ),
 
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5),
-                    borderSide: const BorderSide(color: Colors.lightBlueAccent, width: 2.0),
+                    borderSide: const BorderSide(
+                      color: Colors.lightBlueAccent,
+                      width: 2.0,
+                    ),
                   ),
                 ),
                 onChanged: (value) => _password = value,

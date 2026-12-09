@@ -52,10 +52,7 @@ class _ProfilePageState extends State<ProfilePage> {
       appBar: AppBar(
         title: const Text(
           'Profile',
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
         backgroundColor: darkCardColor,
         centerTitle: true,
@@ -95,8 +92,9 @@ class _ProfilePageState extends State<ProfilePage> {
           }
 
           final profile = snapshot.data!;
-          final displayBio =
-              profile.bio.isNotEmpty ? profile.bio : 'Belum ada bio.';
+          final displayBio = profile.bio.isNotEmpty
+              ? profile.bio
+              : 'Belum ada bio.';
           final hasAvatar =
               profile.avatar != null && profile.avatar!.isNotEmpty;
 
@@ -254,8 +252,8 @@ class _ProfilePageState extends State<ProfilePage> {
                             }
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor:
-                                Theme.of(context).scaffoldBackgroundColor,
+                            backgroundColor: Theme.of(context)
+                                .scaffoldBackgroundColor,
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 14),
                           ),
@@ -328,8 +326,9 @@ class _ProfilePageState extends State<ProfilePage> {
           );
         },
       ),
-      bottomNavigationBar:
-          widget.profileId == null ? const BottomNav(currentIndex: 4) : null,
+      bottomNavigationBar: widget.profileId == null
+          ? const BottomNav(currentIndex: 4)
+          : null,
     );
   }
 }

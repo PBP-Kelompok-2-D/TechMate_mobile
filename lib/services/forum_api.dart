@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
 import 'package:techmate_mobile/models/forum_models.dart';
 import 'package:techmate_mobile/services/api_client.dart';
@@ -19,7 +20,10 @@ extension ForumApi on ApiClient {
     throw ApiException(response.statusCode, response.body);
   }
 
-  Future<List<ForumThread>> getThreads({String query = '', String? token}) async {
+  Future<List<ForumThread>> getThreads({
+    String query = '',
+    String? token,
+  }) async {
     final uri = Uri.parse('$baseUrl/api/v1/community/threads/').replace(
       queryParameters: query.trim().isNotEmpty ? {'q': query.trim()} : null,
     );
@@ -115,17 +119,17 @@ extension ForumApi on ApiClient {
     final response = await http.post(
       uri,
       headers: _headers(token: token, withJsonBody: true),
-      body: jsonEncode({
-        'content': content,
-        'parent_id': ?parentId,
-      }),
+      body: jsonEncode({'content': content, 'parent_id': ?parentId}),
     );
     _checkResponse(response);
     final decoded = jsonDecode(response.body) as Map<String, dynamic>;
     return ForumComment.fromJson(decoded);
   }
 
-  Future<List<GadgetReview>> getReviews({String query = '', String? token}) async {
+  Future<List<GadgetReview>> getReviews({
+    String query = '',
+    String? token,
+  }) async {
     final uri = Uri.parse('$baseUrl/api/v1/community/reviews/').replace(
       queryParameters: query.trim().isNotEmpty ? {'q': query.trim()} : null,
     );
