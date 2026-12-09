@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:techmate_mobile/routes/explorer_page.dart';
 import 'package:techmate_mobile/routes/forum_page.dart';
 import 'package:techmate_mobile/routes/menu.dart';
 
@@ -28,6 +29,13 @@ class ItemCard extends StatelessWidget {
               context,
               MaterialPageRoute(
                 builder: (context) => const ForumPage(),
+              ),
+            );
+          } else if (item.title == 'Devices') {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const ExplorerPage(),
               ),
             );
           }

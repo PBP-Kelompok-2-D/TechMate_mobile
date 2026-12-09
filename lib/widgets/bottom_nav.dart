@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:techmate_mobile/routes/explorer_page.dart';
 import 'package:techmate_mobile/routes/forum_page.dart';
 import 'package:techmate_mobile/routes/menu.dart';
 import 'package:techmate_mobile/routes/profile_page.dart';
@@ -37,9 +38,23 @@ class BottomNav extends StatelessWidget {
           ),
 
           // 2. Devices
-          const IconButton(
-            icon: Icon(Icons.grid_view_rounded, color: Colors.grey),
-            onPressed: null,
+          IconButton(
+            icon: Icon(
+              Icons.grid_view_rounded,
+              color: currentIndex == 1
+                  ? const Color.fromARGB(255, 255, 255, 255)
+                  : Colors.grey,
+            ),
+            onPressed: () {
+              if (currentIndex != 1) {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const ExplorerPage(),
+                  ),
+                );
+              }
+            },
           ),
 
           // 3. Forum
