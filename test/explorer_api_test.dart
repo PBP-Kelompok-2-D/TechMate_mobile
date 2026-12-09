@@ -61,7 +61,13 @@ void main() {
       expect(
         ApiClient().getLaptops(client: mockClient),
         throwsA(
-          isA<ApiException>().having((e) => e.statusCode, 'statusCode', 404),
+          isA<ApiException>()
+              .having((e) => e.statusCode, 'statusCode', 404)
+              .having(
+                (e) => e.message,
+                'message',
+                contains(explorerLaptopsUrl),
+              ),
         ),
       );
     });

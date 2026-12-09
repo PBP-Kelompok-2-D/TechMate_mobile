@@ -24,7 +24,12 @@ extension ExplorerApi on ApiClient {
       headers: const {'Accept': 'application/json'},
     );
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw ApiException(response.statusCode, response.body);
+      // Sertakan URL yang diminta supaya error 404/CORS langsung
+      // kelihatan endpoint mana yang tidak tersedia.
+      throw ApiException(
+        response.statusCode,
+        'GET $explorerLaptopsUrl gagal: ${response.body}',
+      );
     }
 
     final dynamic decoded = jsonDecode(response.body);
