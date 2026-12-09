@@ -207,8 +207,15 @@ class _ProfileEditFormPageState extends State<ProfileEditFormPage> {
                 decoration: InputDecoration(
                   labelText: 'URL Foto Profil / Avatar (Opsional)',
                   hintText: 'https://example.com/avatar.jpg',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12.0),
+                  floatingLabelStyle: const TextStyle(color: Colors.lightBlueAccent),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5),
+                    borderSide: const BorderSide(color: Colors.white, width: 1.0),
+                  ),
+
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5),
+                    borderSide: const BorderSide(color: Colors.lightBlueAccent, width: 2.0),
                   ),
                 ),
                 onChanged: (String? value) {
@@ -235,8 +242,15 @@ class _ProfileEditFormPageState extends State<ProfileEditFormPage> {
                   labelText: 'Bio',
                   hintText: 'Ceritakan singkat tentang dirimu...',
                   alignLabelWithHint: true,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12.0),
+                  floatingLabelStyle: const TextStyle(color: Colors.lightBlueAccent),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5),
+                    borderSide: const BorderSide(color: Colors.white, width: 1.0),
+                  ),
+
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5),
+                    borderSide: const BorderSide(color: Colors.lightBlueAccent, width: 2.0),
                   ),
                 ),
                 onChanged: (String? value) {
