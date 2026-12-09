@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:techmate_mobile/models/market.dart';
+import 'package:techmate_mobile/widgets/bottom_nav.dart';
 
 class MarketPage extends StatefulWidget {
   static const String routeName = '/market';
@@ -133,6 +134,7 @@ class _MarketPageState extends State<MarketPage> {
           },
         ),
       ),
+      bottomNavigationBar: const BottomNav(currentIndex: 3),
     );
   }
 }

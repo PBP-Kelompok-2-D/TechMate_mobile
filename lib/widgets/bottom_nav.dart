@@ -5,6 +5,7 @@ import 'package:techmate_mobile/routes/menu.dart';
 import 'package:techmate_mobile/routes/profile_page.dart';
 import 'package:techmate_mobile/widgets/auth_guard.dart';
 import 'package:techmate_mobile/routes/market_page.dart';
+import 'package:techmate_mobile/routes/troubleshooting_page.dart';
 
 class BottomNav extends StatelessWidget {
   final int currentIndex;
@@ -76,22 +77,54 @@ class BottomNav extends StatelessWidget {
             },
           ),
 
-          // 4. Shop (Belum ada halaman -> tanpa navigasi)
-          const IconButton(
-            icon: Icon(Icons.shopping_bag_rounded, color: Colors.grey),
-            onPressed: null,
-          ),
-
-          // 5. Profile
+          // 4. Market
           IconButton(
             icon: Icon(
-              Icons.person_rounded,
+              Icons.shopping_bag_rounded,
+              color: currentIndex == 3
+                  ? const Color.fromARGB(255, 255, 255, 255)
+                  : Colors.grey,
+            ),
+            onPressed: () {
+              if (currentIndex != 3) {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => const MarketPage()),
+                );
+              }
+            },
+          ),
+
+          // 5. Troubleshooting
+          IconButton(
+            icon: Icon(
+              Icons.build_circle_rounded,
               color: currentIndex == 4
                   ? const Color.fromARGB(255, 255, 255, 255)
                   : Colors.grey,
             ),
-            onPressed: () async {
+            onPressed: () {
               if (currentIndex != 4) {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const TroubleshootingPage(),
+                  ),
+                );
+              }
+            },
+          ),
+
+          // 6. Profile
+          IconButton(
+            icon: Icon(
+              Icons.person_rounded,
+              color: currentIndex == 5
+                  ? const Color.fromARGB(255, 255, 255, 255)
+                  : Colors.grey,
+            ),
+            onPressed: () async {
+              if (currentIndex != 5) {
                 if (!await ensureLoggedIn(context)) return;
                 if (!context.mounted) return;
                 Navigator.pushReplacement(

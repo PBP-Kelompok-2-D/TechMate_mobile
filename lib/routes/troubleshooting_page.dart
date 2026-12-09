@@ -6,6 +6,7 @@ import 'package:techmate_mobile/services/api_client.dart';
 import 'package:techmate_mobile/services/auth_state.dart';
 import 'package:techmate_mobile/services/troubleshooting_api.dart';
 import 'package:techmate_mobile/widgets/auth_guard.dart';
+import 'package:techmate_mobile/widgets/bottom_nav.dart';
 import 'package:techmate_mobile/widgets/troubleshooting_badges.dart';
 
 class TroubleshootingPage extends StatefulWidget {
@@ -405,6 +406,7 @@ class _TroubleshootingPageState extends State<TroubleshootingPage> {
           Expanded(child: _buildBody()),
         ],
       ),
+      bottomNavigationBar: const BottomNav(currentIndex: 4),
     );
   }
 }

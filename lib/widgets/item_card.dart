@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:techmate_mobile/routes/explorer_page.dart';
 import 'package:techmate_mobile/routes/forum_page.dart';
+import 'package:techmate_mobile/routes/market_page.dart';
 import 'package:techmate_mobile/routes/menu.dart';
+import 'package:techmate_mobile/routes/troubleshooting_page.dart';
 
 class ItemCard extends StatelessWidget {
   final ItemHomepage item;
@@ -36,6 +38,20 @@ class ItemCard extends StatelessWidget {
               context,
               MaterialPageRoute(
                 builder: (context) => const ExplorerPage(),
+              ),
+            );
+          } else if (item.title == 'Troubleshoot') {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const TroubleshootingPage(),
+              ),
+            );
+          } else if (item.title == 'Market') {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const MarketPage(),
               ),
             );
           }
