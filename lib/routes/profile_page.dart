@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:techmate_mobile/models/profile.dart';
 import 'package:techmate_mobile/routes/menu.dart';
 import 'package:techmate_mobile/routes/report_form.dart';
+import 'package:techmate_mobile/routes/profile_edit_form.dart';
 import 'package:techmate_mobile/services/api_client.dart';
 import 'package:techmate_mobile/services/auth_state.dart';
 import 'package:techmate_mobile/widgets/bottom_nav.dart';
@@ -238,14 +239,19 @@ class _ProfilePageState extends State<ProfilePage> {
                       SizedBox(
                         width: MediaQuery.of(context).size.width,
                         child: ElevatedButton(
-                          onPressed: () {
-                            ScaffoldMessenger.of(context)
-                              ..hideCurrentSnackBar()
-                              ..showSnackBar(
-                                const SnackBar(
-                                  content: Text('Hahaha belum bisa Edit'),
-                                ),
-                              );
+                          onPressed: () async {
+                            final updated = await Navigator.push<bool>(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    ProfileEditFormPage(profile: profile),
+                              ),
+                            );
+                            if (updated == true && mounted) {
+                              setState(() {
+                                _profileFuture = _fetchProfile();
+                              });
+                            }
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor:

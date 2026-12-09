@@ -12,7 +12,7 @@ class ApiException implements Exception {
   final String message;
 
   @override
-  String toString() => 'ApiException($statusCode): $message';
+  String toString() => 'ApiException($statusCode):$message';
 }
 
 class ApiClient {
@@ -60,6 +60,51 @@ class ApiClient {
     final response = await _client.get(
       _uri('/api/v1/profile/$profileId/'),
       headers: const {'Accept': 'application/json'},
+    );
+    _ensureSuccess(response);
+    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+    return Profile.fromJson(decoded);
+  }
+
+  Future<String?> getProfileIdByUsername(String username) async {
+    final uri = _uri('/api/v1/profile/').replace(
+      queryParameters: {'username': username},
+    );
+    final response = await _client.get(
+      uri,
+      headers: const {'Accept': 'application/json'},
+    );
+    _ensureSuccess(response);
+    final decoded = jsonDecode(response.body) as List<dynamic>;
+    for (final item in decoded) {
+      final profile = Profile.fromJson(item as Map<String, dynamic>);
+      if (profile.username.toLowerCase() == username.toLowerCase()) {
+        return profile.id;
+      }
+    }
+    return null;
+  }
+
+  Future<Profile> updateProfile(
+    String profileId, {
+    required String bio,
+    String? avatar,
+    required String token,
+  }) async {
+    final trimmedAvatar = avatar?.trim();
+    final response = await _client.patch(
+      _uri('/api/v1/profile/$profileId/'),
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json; charset=UTF-8',
+        'Authorization': 'Token $token',
+      },
+      body: jsonEncode({
+        'bio': bio,
+        'avatar': (trimmedAvatar == null || trimmedAvatar.isEmpty)
+            ? null
+            : trimmedAvatar,
+      }),
     );
     _ensureSuccess(response);
     final decoded = jsonDecode(response.body) as Map<String, dynamic>;

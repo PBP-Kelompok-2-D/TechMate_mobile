@@ -176,8 +176,15 @@ class _ReportFormPageState extends State<ReportFormPage> {
                   labelText: 'Alasan Laporan',
                   hintText: 'Jelaskan pelanggaran atau perilaku yang dilaporkan...',
                   alignLabelWithHint: true,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12.0),
+                  floatingLabelStyle: const TextStyle(color: Colors.lightBlueAccent),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5),
+                    borderSide: const BorderSide(color: Colors.white, width: 1.0),
+                  ),
+
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5),
+                    borderSide: const BorderSide(color: Colors.lightBlueAccent, width: 2.0),
                   ),
                 ),
                 onChanged: (String? value) {
